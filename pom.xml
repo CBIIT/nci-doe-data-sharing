@@ -18,6 +18,7 @@
 	</parent>
 	<properties>
 		<api.version>3.32.0</api.version>
+		<java.version>21</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<start-class>gov.nih.nci.doe.web.DoeWebApplication</start-class>
 		<resources.basedir>src/main/resources</resources.basedir>
