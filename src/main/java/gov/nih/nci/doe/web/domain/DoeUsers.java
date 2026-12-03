@@ -3,9 +3,10 @@ package gov.nih.nci.doe.web.domain;
 import java.util.Date;
 import java.util.List;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
-import org.hibernate.annotations.Type;
+import jakarta.persistence.Convert;
+import org.hibernate.type.YesNoConverter;
 
 @Entity
 @Table(name = "USER_T")
@@ -169,7 +170,7 @@ public class DoeUsers {
 
 	@Basic
 	@Column(name = "IS_WRITE", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsWrite() {
 		return isWrite;
 	}
@@ -180,7 +181,7 @@ public class DoeUsers {
 
 	@Basic
 	@Column(name = "IS_ADMIN", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsAdmin() {
 		return isAdmin;
 	}
@@ -191,7 +192,7 @@ public class DoeUsers {
 
 	@Basic
 	@Column(name = "IS_ACTIVATED", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsActivated() {
 		return isActivated;
 	}
@@ -202,7 +203,7 @@ public class DoeUsers {
 
 	@Basic
 	@Column(name = "IS_DELETE", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsDeletePrivilege() {
 		return isDeletePrivilege;
 	}
@@ -213,7 +214,7 @@ public class DoeUsers {
 
 	@Basic
 	@Column(name = "IS_REVIEW_COMMITTEE_MEMBER", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsReviewCommiteeMember() {
 		return isReviewCommiteeMember;
 	}

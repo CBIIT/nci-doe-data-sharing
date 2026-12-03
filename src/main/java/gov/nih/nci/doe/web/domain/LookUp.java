@@ -3,17 +3,18 @@ package gov.nih.nci.doe.web.domain;
 import java.io.Serializable;
 import java.util.Date;
 
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
 
-import org.hibernate.annotations.Type;
+import jakarta.persistence.Convert;
+import org.hibernate.type.YesNoConverter;
 
 @Entity
 @Table(name = "lookup_t")
@@ -122,7 +123,7 @@ public class LookUp implements Serializable {
 
 	@Basic
 	@Column(name = "IS_EDITABLE", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsEditable() {
 		return isEditable;
 	}
@@ -133,7 +134,7 @@ public class LookUp implements Serializable {
 
 	@Basic
 	@Column(name = "IS_VISIBLE_ON_UPLOAD_PAGE", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsVisibleOnUplaodPage() {
 		return isVisibleOnUplaodPage;
 	}
@@ -144,7 +145,7 @@ public class LookUp implements Serializable {
 
 	@Basic
 	@Column(name = "IS_VISIBLE", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsVisible() {
 		return isVisible;
 	}
@@ -156,7 +157,7 @@ public class LookUp implements Serializable {
 	
 	@Basic
 	@Column(name = "IS_VISIBLE_FOR_REVIEW_COMMITEE_MEMBER", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsVisibleForReviewCommiteeMember() {
 		return isVisibleForReviewCommiteeMember;
 	}

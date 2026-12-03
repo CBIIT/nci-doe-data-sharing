@@ -3,7 +3,7 @@ package gov.nih.nci.doe.web.controller;
 import java.util.Date;
 import java.util.List;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;

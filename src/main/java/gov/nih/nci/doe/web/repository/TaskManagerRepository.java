@@ -15,7 +15,7 @@ public interface TaskManagerRepository extends JpaRepository<TaskManager, String
 	@Query("select a from TaskManager a")
 	public List<TaskManager> getAllTasks();
 
-	@Query("select a from TaskManager a where a.userId =?1 and a.taskName =?2 and a.taskDate <= sysdate and a.taskDate >= (sysdate-1)")
+	@Query("select a from TaskManager a where a.userId =?1 and a.taskName =?2 and a.taskDate <= current_timestamp and a.taskDate >= (current_timestamp - 1 day)")
 	public List<TaskManager> getTaskDetails(String userId, String name);
 
 	@Query("select a from TaskManager a WHERE a.path LIKE :path and a.taskType ='Upload' ORDER BY a.taskDate DESC")

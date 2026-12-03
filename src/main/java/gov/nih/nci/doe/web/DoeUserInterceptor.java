@@ -8,7 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
-import org.springframework.web.servlet.handler.HandlerInterceptorAdapter;
+import org.springframework.web.servlet.HandlerInterceptor;
 
 import gov.nih.nci.doe.web.constants.BasicAuthRequestUrlList;
 import gov.nih.nci.doe.web.constants.LoginStatusCode;
@@ -20,9 +20,9 @@ import io.jsonwebtoken.Jwts;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 /**
  * 
@@ -30,7 +30,7 @@ import javax.servlet.http.HttpSession;
  * 
  */
 @Component
-public class DoeUserInterceptor extends HandlerInterceptorAdapter {
+public class DoeUserInterceptor implements HandlerInterceptor {
 	private static final Logger log = LoggerFactory.getLogger(DoeUserInterceptor.class);
 
 	@Value("${gov.nih.nci.hpc.server.user.authenticate}")
@@ -64,7 +64,7 @@ public class DoeUserInterceptor extends HandlerInterceptorAdapter {
 	 * (non-Javadoc)
 	 * 
 	 * @see
-	 * org.springframework.web.servlet.handler.HandlerInterceptorAdapter#preHandle(
+	 * org.springframework.web.servlet.handler.HandlerInterceptor#preHandle(
 	 * javax.servlet.http.HttpServletRequest,
 	 * javax.servlet.http.HttpServletResponse, java.lang.Object)
 	 */
@@ -173,7 +173,7 @@ public class DoeUserInterceptor extends HandlerInterceptorAdapter {
 				}
 			}
 		}
-		return super.preHandle(request, response, handler);
+		return true;
 	}
 
 }

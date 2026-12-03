@@ -2,7 +2,7 @@ package gov.nih.nci.doe.web.service;
 
 import java.util.List;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 
 import gov.nih.nci.doe.web.domain.LookUp;
 

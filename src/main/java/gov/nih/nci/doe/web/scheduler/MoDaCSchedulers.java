@@ -12,7 +12,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import javax.ws.rs.core.Response;
+import jakarta.ws.rs.core.Response;
 
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -881,7 +881,10 @@ public class MoDaCSchedulers extends AbstractDoeController {
 					throw new DoeWebException(e.getMessage());
 				}
 			} else {
-				String completedDateFormatted = dateFormat.format(t.getCompletedDate());
+				// Failed tasks may not have a completed date; fall back to now
+				java.util.Date completedDate = t.getCompletedDate() != null ? t.getCompletedDate()
+						: new java.util.Date();
+				String completedDateFormatted = dateFormat.format(completedDate);
 				task.setCompletedDate(completedDateFormatted);
 				task.setStatus(getDisplayStatusInMailBody(t.getStatus()));
 				task.setDisplayStatus(getDisplayStatusInMailSubject(t.getStatus()));
