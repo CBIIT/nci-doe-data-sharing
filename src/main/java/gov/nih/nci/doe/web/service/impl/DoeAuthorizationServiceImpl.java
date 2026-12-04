@@ -56,7 +56,7 @@ public class DoeAuthorizationServiceImpl implements DoeAuthorizationService {
 
 		// Build flow and trigger user authorization request for Google Drive
 		flowGoogleDrive = new GoogleAuthorizationCodeFlow.Builder(HTTP_TRANSPORT, JSON_FACTORY, clientId, clientSecret,
-				SCOPES).setAccessType("offline").build();
+				SCOPES).setAccessType("offline").setApprovalPrompt("force").build();
 
 		// Build flow and trigger user authorization request for Google Cloud with a
 		// forced login
