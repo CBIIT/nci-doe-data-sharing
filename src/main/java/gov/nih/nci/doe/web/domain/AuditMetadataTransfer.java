@@ -2,7 +2,7 @@ package gov.nih.nci.doe.web.domain;
 
 import java.sql.Clob;
 import java.util.Date;
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "AUDIT_TRANSFER_METADATA_T")

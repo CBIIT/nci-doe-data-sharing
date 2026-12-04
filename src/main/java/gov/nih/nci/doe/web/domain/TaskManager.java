@@ -2,9 +2,10 @@ package gov.nih.nci.doe.web.domain;
 
 import java.util.Date;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
-import org.hibernate.annotations.Type;
+import jakarta.persistence.Convert;
+import org.hibernate.type.YesNoConverter;
 
 @Entity
 @Table(name = "TASK_MANAGER_T")
@@ -155,7 +156,7 @@ public class TaskManager {
 
 	@Basic
 	@Column(name = "IS_NOTIFIED", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsNotified() {
 		return isNotified;
 	}

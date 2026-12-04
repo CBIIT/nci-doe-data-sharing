@@ -11,7 +11,7 @@ package gov.nih.nci.doe.web.service.impl;
 
 import java.util.Collections;
 import java.util.List;
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -56,7 +56,7 @@ public class DoeAuthorizationServiceImpl implements DoeAuthorizationService {
 
 		// Build flow and trigger user authorization request for Google Drive
 		flowGoogleDrive = new GoogleAuthorizationCodeFlow.Builder(HTTP_TRANSPORT, JSON_FACTORY, clientId, clientSecret,
-				SCOPES).setAccessType("offline").build();
+				SCOPES).setAccessType("offline").setApprovalPrompt("force").build();
 
 		// Build flow and trigger user authorization request for Google Cloud with a
 		// forced login
@@ -81,6 +81,23 @@ public class DoeAuthorizationServiceImpl implements DoeAuthorizationService {
 		flow = getFlow(resourceType);
 		tokenResponse = flow.newTokenRequest(code).setRedirectUri(redirectUri).execute();
 		return tokenResponse.getAccessToken();
+	}
+
+	@Override
+	public GoogleTokenResponse getTokenResponse(String code, String redirectUri, ResourceType resourceType)
+			throws Exception {
+		flow = getFlow(resourceType);
+		return flow.newTokenRequest(code).setRedirectUri(redirectUri).execute();
+	}
+
+	@Override
+	public String toJsonCredentialsForGoogle(GoogleTokenResponse tokenResponse) {
+		GenericJson json = new GenericJson();
+		json.put("client_id", clientId);
+		json.put("client_secret", clientSecret);
+		json.put("refresh_token", tokenResponse.getRefreshToken());
+		json.put("type", "authorized_user");
+		return gson.toJson(json);
 	}
 
 	@Override

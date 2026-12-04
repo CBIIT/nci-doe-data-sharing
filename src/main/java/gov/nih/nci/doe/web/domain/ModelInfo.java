@@ -2,15 +2,16 @@ package gov.nih.nci.doe.web.domain;
 
 import java.io.Serializable;
 
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
-import org.hibernate.annotations.Type;
+import jakarta.persistence.Convert;
+import org.hibernate.type.YesNoConverter;
 
 @Entity
 @Table(name = "MODEL_INFO_T")
@@ -74,7 +75,7 @@ public class ModelInfo implements Serializable {
 
 	@Basic
 	@Column(name = "IS_EXTERNAL_DATASET_SUPPORTED", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsExternalDatasetSupported() {
 		return isExternalDatasetSupported;
 	}

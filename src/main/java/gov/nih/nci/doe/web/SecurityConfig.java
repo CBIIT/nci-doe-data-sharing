@@ -5,19 +5,18 @@ import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
-import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
 import org.springframework.security.crypto.password.Pbkdf2PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
-@EnableGlobalMethodSecurity(prePostEnabled = true)
+@EnableMethodSecurity(prePostEnabled = true)
 @ComponentScan("gov.nih.nci.doe.web")
-public class SecurityConfig extends WebSecurityConfigurerAdapter {
+public class SecurityConfig {
 
 	@Autowired
 	private AuthenticationProvider authProvider;
@@ -25,29 +24,33 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 	@Autowired
 	private LoginAuthenticationSuccessHandler successHandler;
 
-	@Override
-	protected void configure(final AuthenticationManagerBuilder auth) throws Exception {
-		auth.authenticationProvider(authProvider);
+	@Bean
+	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+
+		http.authenticationProvider(authProvider);
+
+		// Spring Security 5 permitted any request not matched by a rule; Spring Security 6
+		// denies unmatched requests by default, so permit them explicitly to keep the
+		// pre-upgrade behavior (only /performInferencing/** requires authentication).
+		http.authorizeHttpRequests(auth -> auth.requestMatchers("/performInferencing/**").authenticated()
+				.anyRequest().permitAll())
+				.formLogin(form -> form.failureUrl("/loginTab?error").successHandler(successHandler)
+						.loginPage("/login").permitAll())
+				.csrf(csrf -> csrf.disable());
+
+		return http.build();
 	}
 
-	@Override
-	protected void configure(HttpSecurity http) throws Exception {
-
-		http.authorizeRequests().antMatchers("/register").permitAll().antMatchers("/performInferencing/**")
-				.authenticated().and().formLogin().failureUrl("/loginTab?error")
-				.successHandler(successHandler).loginPage("/login").permitAll().and().csrf().disable();
-
-	}
-
-	@Override
-	public void configure(WebSecurity web) throws Exception {
-		web.ignoring().antMatchers("/images/**").antMatchers("/css/**").antMatchers("/js/**")
-				.antMatchers("/prototype/**");
+	@Bean
+	public WebSecurityCustomizer webSecurityCustomizer() {
+		return web -> web.ignoring().requestMatchers("/images/**", "/css/**", "/js/**", "/prototype/**");
 	}
 
 	@Bean
 	public Pbkdf2PasswordEncoder passwordEncoder() {
-		return new Pbkdf2PasswordEncoder();
+		// Matches the legacy new Pbkdf2PasswordEncoder() (HmacSHA1, 185000 iterations,
+		// 16-byte salt, empty secret) so previously stored password hashes still verify.
+		return Pbkdf2PasswordEncoder.defaultsForSpringSecurity_v5_5();
 	}
 
 	@SuppressWarnings({ "rawtypes", "unchecked" })

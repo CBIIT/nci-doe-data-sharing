@@ -2,9 +2,10 @@ package gov.nih.nci.doe.web.domain;
 
 import java.util.Date;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
-import org.hibernate.annotations.Type;
+import jakarta.persistence.Convert;
+import org.hibernate.type.YesNoConverter;
 
 @Entity
 @Table(name = "INFERENCING_TASK_T")
@@ -244,7 +245,7 @@ public class InferencingTask {
 
 	@Basic
 	@Column(name = "IS_REFERENCE_DATASET", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsReferenceAsset() {
 		return isReferenceAsset;
 	}
@@ -255,7 +256,7 @@ public class InferencingTask {
 
 	@Basic
 	@Column(name = "IS_NOTIFIED", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsNotified() {
 		return isNotified;
 	}

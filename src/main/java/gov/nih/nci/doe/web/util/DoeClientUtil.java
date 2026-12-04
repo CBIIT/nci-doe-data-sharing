@@ -10,8 +10,8 @@ import com.fasterxml.jackson.databind.introspect.AnnotationIntrospectorPair;
 import com.fasterxml.jackson.databind.introspect.JacksonAnnotationIntrospector;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 import com.fasterxml.jackson.databind.type.TypeFactory;
-import com.fasterxml.jackson.jaxrs.json.JacksonJsonProvider;
-import com.fasterxml.jackson.module.jaxb.JaxbAnnotationIntrospector;
+import com.fasterxml.jackson.jakarta.rs.json.JacksonJsonProvider;
+import com.fasterxml.jackson.module.jakarta.xmlbind.JakartaXmlBindAnnotationIntrospector;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import gov.nih.nci.doe.web.DoeWebException;
 import gov.nih.nci.doe.web.model.AjaxResponseBody;
@@ -55,10 +55,10 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.TreeSet;
 import javax.net.ssl.TrustManager;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
-import javax.ws.rs.core.Response;
-import javax.xml.bind.DatatypeConverter;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+import jakarta.ws.rs.core.Response;
+import jakarta.xml.bind.DatatypeConverter;
 
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -75,8 +75,8 @@ import org.springframework.http.MediaType;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.util.UriComponentsBuilder;
-import javax.ws.rs.core.MultivaluedMap;
-import com.sun.jersey.core.util.MultivaluedMapImpl;
+import jakarta.ws.rs.core.MultivaluedMap;
+import jakarta.ws.rs.core.MultivaluedHashMap;
 
 public class DoeClientUtil {
 
@@ -303,7 +303,7 @@ public class DoeClientUtil {
 			if (restResponse.getStatus() == 200) {
 				ObjectMapper mapper = new ObjectMapper();
 				AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-						new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()),
+						new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()),
 						new JacksonAnnotationIntrospector());
 				mapper.setAnnotationIntrospector(intr);
 				mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
@@ -353,7 +353,7 @@ public class DoeClientUtil {
 			if (restResponse.getStatus() == 200) {
 				ObjectMapper mapper = new ObjectMapper();
 				AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-						new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()),
+						new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()),
 						new JacksonAnnotationIntrospector());
 				mapper.setAnnotationIntrospector(intr);
 				mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
@@ -448,7 +448,7 @@ public class DoeClientUtil {
 			UriComponentsBuilder ucBuilder = UriComponentsBuilder
 					.fromHttpUrl("https://www.google.com/recaptcha/api/siteverify");
 			// Create a MultivaluedMap to pass parameters as form data
-			MultivaluedMap<String, String> formData = new MultivaluedMapImpl();
+			MultivaluedMap<String, String> formData = new MultivaluedHashMap<>();
 			formData.add("secret", secretKey);
 			formData.add("response", response);
 
@@ -698,7 +698,7 @@ public class DoeClientUtil {
 		try {
 			ObjectMapper mapper = new ObjectMapper();
 			AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-					new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
+					new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
 			mapper.setAnnotationIntrospector(intr);
 			mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
@@ -723,7 +723,7 @@ public class DoeClientUtil {
 			}
 			ObjectMapper mapper = new ObjectMapper();
 			AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-					new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
+					new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
 			mapper.setAnnotationIntrospector(intr);
 			mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 			mapper.configure(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT, true);
@@ -748,7 +748,7 @@ public class DoeClientUtil {
 			}
 			ObjectMapper mapper = new ObjectMapper();
 			AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-					new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
+					new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
 			mapper.setAnnotationIntrospector(intr);
 			mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 			mapper.configure(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT, true);
@@ -773,7 +773,7 @@ public class DoeClientUtil {
 			}
 			ObjectMapper mapper = new ObjectMapper();
 			AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-					new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
+					new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
 			mapper.setAnnotationIntrospector(intr);
 
 			mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
@@ -801,7 +801,7 @@ public class DoeClientUtil {
 			}
 			ObjectMapper mapper = new ObjectMapper();
 			AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-					new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
+					new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
 			mapper.setAnnotationIntrospector(intr);
 			mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 			mapper.configure(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT, true);
@@ -918,7 +918,7 @@ public class DoeClientUtil {
 			if (restResponse.getStatus() == 200) {
 				ObjectMapper mapper = new ObjectMapper();
 				AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-						new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()),
+						new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()),
 						new JacksonAnnotationIntrospector());
 				mapper.setAnnotationIntrospector(intr);
 				mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
@@ -979,7 +979,7 @@ public class DoeClientUtil {
 
 			ObjectMapper mapper = new ObjectMapper();
 			AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-					new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
+					new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
 			mapper.setAnnotationIntrospector(intr);
 			mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 			mapper.configure(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT, true);
@@ -1006,7 +1006,7 @@ public class DoeClientUtil {
 
 		ObjectMapper mapper = new ObjectMapper();
 		AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-				new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
+				new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
 		mapper.setAnnotationIntrospector(intr);
 		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 		mapper.configure(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT, true);
@@ -1042,7 +1042,7 @@ public class DoeClientUtil {
 
 		ObjectMapper mapper = new ObjectMapper();
 		AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-				new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
+				new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
 		mapper.setAnnotationIntrospector(intr);
 		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 		mapper.configure(DeserializationFeature.ACCEPT_EMPTY_STRING_AS_NULL_OBJECT, true);
@@ -1067,7 +1067,7 @@ public class DoeClientUtil {
 	public static <T> Object getObject(Response response, Class<T> objectClass) throws DoeWebException {
 		ObjectMapper mapper = new ObjectMapper();
 		AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-				new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
+				new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
 		mapper.setAnnotationIntrospector(intr);
 		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
@@ -1118,7 +1118,7 @@ public class DoeClientUtil {
 			if (restResponse.getStatus() == 200) {
 				ObjectMapper mapper = new ObjectMapper();
 				AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-						new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()),
+						new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()),
 						new JacksonAnnotationIntrospector());
 				mapper.setAnnotationIntrospector(intr);
 				mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
@@ -1153,7 +1153,7 @@ public class DoeClientUtil {
 			if (restResponse.getStatus() == 200) {
 				ObjectMapper mapper = new ObjectMapper();
 				AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-						new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()),
+						new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()),
 						new JacksonAnnotationIntrospector());
 				mapper.setAnnotationIntrospector(intr);
 				mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
@@ -1190,7 +1190,7 @@ public class DoeClientUtil {
 			if (restResponse.getStatus() == 200) {
 				ObjectMapper mapper = new ObjectMapper();
 				AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-						new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()),
+						new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()),
 						new JacksonAnnotationIntrospector());
 				mapper.setAnnotationIntrospector(intr);
 				mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
@@ -1235,14 +1235,37 @@ public class DoeClientUtil {
 	public static String getErrorMessage(Response restResponse) throws IOException {
 		ObjectMapper mapper = new ObjectMapper();
 		AnnotationIntrospectorPair intr = new AnnotationIntrospectorPair(
-				new JaxbAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
+				new JakartaXmlBindAnnotationIntrospector(TypeFactory.defaultInstance()), new JacksonAnnotationIntrospector());
 		mapper.setAnnotationIntrospector(intr);
 		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
-		MappingJsonFactory factory = new MappingJsonFactory(mapper);
-		JsonParser parser = factory.createParser((InputStream) restResponse.getEntity());
+		String body = null;
+		Object entity = restResponse.getEntity();
+		if (entity instanceof InputStream) {
+			body = new String(((InputStream) entity).readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+		} else if (entity != null) {
+			body = entity.toString();
+		}
 
-		HpcExceptionDTO exception = parser.readValueAs(HpcExceptionDTO.class);
-		return exception.getMessage();
+		if (body != null && body.trim().startsWith("{")) {
+			try {
+				MappingJsonFactory factory = new MappingJsonFactory(mapper);
+				JsonParser parser = factory.createParser(body);
+				HpcExceptionDTO exception = parser.readValueAs(HpcExceptionDTO.class);
+				if (exception != null && exception.getMessage() != null) {
+					return exception.getMessage();
+				}
+			} catch (Exception e) {
+				log.debug("Failed to parse error response as JSON: " + e.getMessage());
+			}
+		}
+
+		// Non-JSON (e.g. HTML) error response
+		log.error("Non-JSON error response. HTTP status " + restResponse.getStatus() + ": " + body);
+		String snippet = body == null ? "" : body.replaceAll("<[^>]*>", " ").replaceAll("\\s+", " ").trim();
+		if (snippet.length() > 300) {
+			snippet = snippet.substring(0, 300);
+		}
+		return "Server returned HTTP " + restResponse.getStatus() + (snippet.isEmpty() ? "" : ": " + snippet);
 	}
 }

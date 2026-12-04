@@ -1,7 +1,7 @@
 package gov.nih.nci.doe.web.domain;
 
 import java.util.Date;
-import javax.persistence.*;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "AUDITING_T")

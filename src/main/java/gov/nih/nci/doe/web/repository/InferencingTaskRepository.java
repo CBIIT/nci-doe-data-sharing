@@ -33,7 +33,7 @@ public interface InferencingTaskRepository extends JpaRepository<InferencingTask
 	@Query("select a from InferencingTask a where a.userId =?1 and a.assetPath = ?2 and a.status IS NOT NULL and a.status !='FAILED'")
 	List<InferencingTask> getInferenceByUserIdAndModelPath(String userId, String assetPath);
 
-	@Query("select a from InferencingTask a where a.startDate >= sysdate() - 1 and a.status IS NOT NULL and a.status not in ('INPROGRESS', 'NOTSTARTED')")
+	@Query("select a from InferencingTask a where a.startDate >= current_timestamp - 1 day and a.status IS NOT NULL and a.status not in ('INPROGRESS', 'NOTSTARTED')")
 	List<InferencingTask> getAllCompletedAndFailedTasks();
 
 	@Query("select a from InferencingTask a where ((a.status = 'INPROGRESS' and a.dmeTaskId IS NOT NULL) OR (a.status in ('COMPLETED', 'FAILED') and a.isNotified IS NULL))")

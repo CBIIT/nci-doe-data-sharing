@@ -2,9 +2,10 @@ package gov.nih.nci.doe.web.domain;
 
 import java.util.Date;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 
-import org.hibernate.annotations.Type;
+import jakarta.persistence.Convert;
+import org.hibernate.type.YesNoConverter;
 
 @Entity
 @Table(name = "Prediction_Access_T")
@@ -110,7 +111,7 @@ public class PredictionAccess {
 
 	@Basic
 	@Column(name = "IS_PUBLIC", nullable = true, length = 1)
-	@Type(type = "yes_no")
+	@Convert(converter = YesNoConverter.class)
 	public Boolean getIsPublic() {
 		return isPublic;
 	}

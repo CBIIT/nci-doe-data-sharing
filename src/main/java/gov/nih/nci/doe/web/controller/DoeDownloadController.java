@@ -1,10 +1,10 @@
 package gov.nih.nci.doe.web.controller;
 
 import java.util.Date;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
-import javax.validation.Valid;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -76,9 +76,10 @@ public class DoeDownloadController extends AbstractDoeController {
 			final String returnURL = this.webServerName + "/downloadTab";
 			try {
 				if (action.equalsIgnoreCase(DoeAuthorizationService.GOOGLE_DRIVE_TYPE)) {
-					String accessToken = doeAuthorizationService.getToken(code, returnURL,
-							DoeAuthorizationService.ResourceType.GOOGLEDRIVE);
-					session.setAttribute("accessToken", accessToken);
+					com.google.api.client.googleapis.auth.oauth2.GoogleTokenResponse token = doeAuthorizationService
+							.getTokenResponse(code, returnURL, DoeAuthorizationService.ResourceType.GOOGLEDRIVE);
+					String accessToken = token.getAccessToken();
+					session.setAttribute("accessToken", doeAuthorizationService.toJsonCredentialsForGoogle(token));
 					model.addAttribute("accessToken", accessToken);
 					model.addAttribute("asyncSearchType", "drive");
 					model.addAttribute("transferType", "drive");
@@ -193,6 +194,12 @@ public class DoeDownloadController extends AbstractDoeController {
 			} else if (downloadFile.getSearchType() != null
 					&& downloadFile.getSearchType().equalsIgnoreCase(DoeAuthorizationService.GOOGLE_DRIVE_TYPE)) {
 				String accessToken = (String) session.getAttribute("accessToken");
+				if (StringUtils.isBlank(accessToken) || StringUtils.isBlank(downloadFile.getDrivePath())) {
+					log.error("Google Drive download: missing access token or drive path");
+					result.setMessage("Download request is not successful: Google Drive authorization expired or "
+							+ "drive path is missing. Please re-authorize and try again.");
+					return result;
+				}
 				HpcGoogleDownloadDestination destination = new HpcGoogleDownloadDestination();
 				HpcFileLocation location = new HpcFileLocation();
 				location.setFileContainerId("MyDrive");

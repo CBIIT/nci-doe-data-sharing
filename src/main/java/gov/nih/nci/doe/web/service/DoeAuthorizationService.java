@@ -35,6 +35,18 @@ public interface DoeAuthorizationService {
 
 	public String getRefreshToken(String code, String redirectUri, ResourceType resourceType) throws Exception;
 
+	/**
+	 * Exchange the code for the full Google token response (access + refresh token).
+	 */
+	public com.google.api.client.googleapis.auth.oauth2.GoogleTokenResponse getTokenResponse(String code,
+			String redirectUri, ResourceType resourceType) throws Exception;
+
+	/**
+	 * Build the "authorized_user" JSON credentials the DME server expects for Google Drive.
+	 */
+	public String toJsonCredentialsForGoogle(
+			com.google.api.client.googleapis.auth.oauth2.GoogleTokenResponse tokenResponse);
+
 	public enum ResourceType {
 		GOOGLEDRIVE, GOOGLECLOUD
 	}

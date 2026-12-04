@@ -10,7 +10,7 @@ import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 
 
@@ -23,7 +23,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter
  */
 @SuppressWarnings("deprecation")
 @Configuration
-public class DoeWebConfig extends WebMvcConfigurerAdapter {
+public class DoeWebConfig implements WebMvcConfigurer {
 
 	private static final String[] EXCLUDE_PATTERNS = { "/login", "/css/**", "/fonts/**", "/img/**", "/js/**",
 			"/ng-table/**" };
@@ -67,7 +67,7 @@ public class DoeWebConfig extends WebMvcConfigurerAdapter {
 
 	   @Override
 	   public void addResourceHandlers(ResourceHandlerRegistry registry) {
-		   registry.addResourceHandler("/config/api-docs.json").
-        		addResourceLocations("classpath:/config");
+		   registry.addResourceHandler("/config/**").
+        		addResourceLocations("classpath:/config/");
 	   }
 }
