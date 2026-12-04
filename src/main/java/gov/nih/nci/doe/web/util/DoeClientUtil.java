@@ -1239,10 +1239,33 @@ public class DoeClientUtil {
 		mapper.setAnnotationIntrospector(intr);
 		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
-		MappingJsonFactory factory = new MappingJsonFactory(mapper);
-		JsonParser parser = factory.createParser((InputStream) restResponse.getEntity());
+		String body = null;
+		Object entity = restResponse.getEntity();
+		if (entity instanceof InputStream) {
+			body = new String(((InputStream) entity).readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+		} else if (entity != null) {
+			body = entity.toString();
+		}
 
-		HpcExceptionDTO exception = parser.readValueAs(HpcExceptionDTO.class);
-		return exception.getMessage();
+		if (body != null && body.trim().startsWith("{")) {
+			try {
+				MappingJsonFactory factory = new MappingJsonFactory(mapper);
+				JsonParser parser = factory.createParser(body);
+				HpcExceptionDTO exception = parser.readValueAs(HpcExceptionDTO.class);
+				if (exception != null && exception.getMessage() != null) {
+					return exception.getMessage();
+				}
+			} catch (Exception e) {
+				log.debug("Failed to parse error response as JSON: " + e.getMessage());
+			}
+		}
+
+		// Non-JSON (e.g. HTML) error response
+		log.error("Non-JSON error response. HTTP status " + restResponse.getStatus() + ": " + body);
+		String snippet = body == null ? "" : body.replaceAll("<[^>]*>", " ").replaceAll("\\s+", " ").trim();
+		if (snippet.length() > 300) {
+			snippet = snippet.substring(0, 300);
+		}
+		return "Server returned HTTP " + restResponse.getStatus() + (snippet.isEmpty() ? "" : ": " + snippet);
 	}
 }
