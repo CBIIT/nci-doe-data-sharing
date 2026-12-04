@@ -194,10 +194,10 @@ public class HomeController extends AbstractDoeController {
 				if (actionType != null && actionType.equalsIgnoreCase(DoeAuthorizationService.GOOGLE_DRIVE_TYPE)) {
 					try {
 
-						String accessToken = doeAuthorizationService.getToken(code, returnURL,
-								DoeAuthorizationService.ResourceType.GOOGLEDRIVE);
-						log.info("access token for download tab" + accessToken);
-						session.setAttribute("accessToken", accessToken);
+						com.google.api.client.googleapis.auth.oauth2.GoogleTokenResponse token = doeAuthorizationService
+								.getTokenResponse(code, returnURL, DoeAuthorizationService.ResourceType.GOOGLEDRIVE);
+						String accessToken = token.getAccessToken();
+						session.setAttribute("accessToken", doeAuthorizationService.toJsonCredentialsForGoogle(token));
 						model.addAttribute("accessToken", accessToken);
 						model.addAttribute("asyncSearchType", "drive");
 						model.addAttribute("transferType", "drive");

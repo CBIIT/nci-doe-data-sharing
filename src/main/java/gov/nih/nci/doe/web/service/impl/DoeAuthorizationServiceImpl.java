@@ -84,6 +84,23 @@ public class DoeAuthorizationServiceImpl implements DoeAuthorizationService {
 	}
 
 	@Override
+	public GoogleTokenResponse getTokenResponse(String code, String redirectUri, ResourceType resourceType)
+			throws Exception {
+		flow = getFlow(resourceType);
+		return flow.newTokenRequest(code).setRedirectUri(redirectUri).execute();
+	}
+
+	@Override
+	public String toJsonCredentialsForGoogle(GoogleTokenResponse tokenResponse) {
+		GenericJson json = new GenericJson();
+		json.put("client_id", clientId);
+		json.put("client_secret", clientSecret);
+		json.put("refresh_token", tokenResponse.getRefreshToken());
+		json.put("type", "authorized_user");
+		return gson.toJson(json);
+	}
+
+	@Override
 	public String getRefreshToken(String code, String redirectUri, ResourceType resourceType) throws Exception {
 		GoogleTokenResponse tokenResponse = new GoogleTokenResponse();
 		logger.info("refreshToken before executing newTokenRequest: " + refreshToken);
