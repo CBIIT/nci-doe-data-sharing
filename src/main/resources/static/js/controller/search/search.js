@@ -629,11 +629,11 @@ function downloadSelectedFunction() {
 	});
 	
 	if (selectedPaths.length == 1) {
-		location.replace('/downloadTab?selectedPaths=' + selectedPaths
+		location.replace('/downloadTab?selectedPaths=' + encodeURIComponent(selectedPaths.join(','))
 				+ '&&downloadAsyncType=collection&&returnToSearch=true');
 	} else {
 		$("#downloadType").val("collectionfiles");
-		location.replace('/downloadTab?selectedPaths=' + selectedPaths
+		location.replace('/downloadTab?selectedPaths=' + encodeURIComponent(selectedPaths.join(','))
 				+ '&&downloadAsyncType=collectionfiles&&returnToSearch=true');
 	}
 

@@ -21,7 +21,7 @@ $(document)
 						$("#selectedFilesList").val(selectedPaths);
 
 						$.each(selectedPaths, function(index, value) {
-							$(".selectedFilesListDisplay").append("<p>" + value + "</p>");
+							$(".selectedFilesListDisplay").append($("<p>").text(value));
 						});
 						$(".selectedFilesDiv").show();
 
@@ -45,7 +45,7 @@ $(document)
 						     	$("#SyncDiv").hide();
 						    }
 							
-							$(".selectedFilesListDisplay").append("<p>" + selectedPathsString + "</p>");
+							$(".selectedFilesListDisplay").append($("<p>").text(selectedPathsString));
 							$(".selectedFilesDiv").show();
 							$("#destinationPathId").val(selectedPathsString);
 							$("#drivePath").val(downloadFileName);
@@ -69,7 +69,10 @@ $(document)
 							$("#selectedFilesList").val(selectedPaths);
 
 							$.each(selectedPaths, function(index, value) {
-								$(".selectedFilesListDisplay").append("<p style='display:flex;'><input type='checkbox' class='checkboxMultipleDwnlodPaths' checked='true' value="+value+"> &nbsp;&nbsp; <span class='multipledownloadText'>" + value + "</span></p>");
+								var row = $("<p style='display:flex;'><input type='checkbox' class='checkboxMultipleDwnlodPaths'> &nbsp;&nbsp; <span class='multipledownloadText'></span></p>");
+								row.find("input").val(value).prop("checked", true);
+								row.find("span").text(value);
+								$(".selectedFilesListDisplay").append(row);
 							});
 							$(".selectedFilesDiv").show();
 

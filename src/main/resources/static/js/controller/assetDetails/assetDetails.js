@@ -1411,7 +1411,7 @@ function onClickOfModelAnlysisBulkDownloadBtn($this) {
 		});
 	}
 
-	location.replace('/downloadTab?selectedPaths=' + selectedPaths + '&&assetIdentifier=' + assetIdentifier
+	location.replace('/downloadTab?selectedPaths=' + encodeURIComponent(selectedPaths.join(',')) + '&&assetIdentifier=' + assetIdentifier
 			+ '&&downloadAsyncType=datafiles&&returnToSearch=false');
 
 }
@@ -1420,10 +1420,10 @@ function downloadFunction(path, fileName, fileSize) {
 
 	var assetIdentifier = $("#assetIdentifier").val();
 	if (!fileName) {
-		location.replace('/downloadTab?selectedPaths=' + path + '&&assetIdentifier=' + assetIdentifier
+		location.replace('/downloadTab?selectedPaths=' + encodeURIComponent(path) + '&&assetIdentifier=' + assetIdentifier
 				+ '&&downloadAsyncType=collection&&returnToSearch=false');
 	} else {
-		location.replace('/downloadTab?selectedPaths=' + path + '&&fileName=' + fileName + '&&assetIdentifier='
+		location.replace('/downloadTab?selectedPaths=' + encodeURIComponent(path) + '&&fileName=' + encodeURIComponent(fileName) + '&&assetIdentifier='
 				+ assetIdentifier + '&&fileSize=' + fileSize +'&&downloadAsyncType=data_object&&returnToSearch=false');
 	}
 
@@ -1446,10 +1446,10 @@ function onClickOfBulkDownloadBtn(tableName) {
 
 	if (selectedPaths.length == 1) {
 
-		location.replace('/downloadTab?selectedPaths=' + selectedPaths + '&&fileName=' + fileName
+		location.replace('/downloadTab?selectedPaths=' + encodeURIComponent(selectedPaths.join(',')) + '&&fileName=' + encodeURIComponent(fileName)
 				+ '&&assetIdentifier=' + assetIdentifier + '&&fileSize=' + fileSize +'&&downloadAsyncType=data_object&&returnToSearch=false');
 	} else {
-		location.replace('/downloadTab?selectedPaths=' + selectedPaths + '&&assetIdentifier=' + assetIdentifier
+		location.replace('/downloadTab?selectedPaths=' + encodeURIComponent(selectedPaths.join(',')) + '&&assetIdentifier=' + assetIdentifier
 				+ '&&downloadAsyncType=datafiles&&returnToSearch=false');
 	}
 }

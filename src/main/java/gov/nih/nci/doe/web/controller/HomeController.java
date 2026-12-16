@@ -124,7 +124,6 @@ public class HomeController extends AbstractDoeController {
 
 	@GetMapping(value = "/downloadTab")
 	public String getDownload(Model model, HttpSession session, HttpServletRequest request,
-			@RequestParam(value = "selectedPaths", required = false) String selectedPaths,
 			@RequestParam(value = "code", required = false) String code,
 			@RequestParam(value = "endpoint_id", required = false) String endPointName,
 			@RequestParam(value = "downloadAsyncType", required = false) String downloadAsyncType,
@@ -140,9 +139,22 @@ public class HomeController extends AbstractDoeController {
 		if (StringUtils.isEmpty(user)) {
 			return "redirect:/loginTab";
 		}
-		model.addAttribute("selectedPathsString", selectedPaths);
-		model.addAttribute("downloadAsyncType", downloadAsyncType);
-		model.addAttribute("fileName", fileName);
+
+		// Validate the decoded parameter before the request wrapper can rewrite it.
+		String[] selections = request.getParameterMap().get("selectedPaths");
+		if (selections != null && selections.length != 1) {
+			throw new DoeWebException("Invalid download selection", HttpServletResponse.SC_BAD_REQUEST);
+		}
+		String selectedPaths = selections == null ? null : selections[0];
+		boolean hasNewSelection = StringUtils.isNotEmpty(selectedPaths);
+		if (!hasNewSelection) {
+			selectedPaths = (String) session.getAttribute("selectedPathsString");
+		}
+		validateDownloadSelection(selectedPaths);
+		if (hasNewSelection) {
+			session.setAttribute("selectedPathsString", selectedPaths);
+		}
+
 		model.addAttribute("clientId", clientId);
 		String identifier = (String) session.getAttribute("assetIdentifier");
 		String returnSearch = (String) session.getAttribute("returnToSearch");
@@ -158,10 +170,6 @@ public class HomeController extends AbstractDoeController {
 		} else if (StringUtils.isNotEmpty(returnSearch)) {
 			model.addAttribute("returnToSearch", returnSearch);
 		}
-		if (StringUtils.isNotEmpty(selectedPaths)) {
-			session.setAttribute("selectedPathsString", selectedPaths);
-		}
-
 		if (StringUtils.isNotEmpty(downloadAsyncType)) {
 			session.setAttribute("downloadAsyncType", downloadAsyncType);
 		}
@@ -180,7 +188,6 @@ public class HomeController extends AbstractDoeController {
 			model.addAttribute("fileSize", fileSize);
 		}
 
-		selectedPaths = (String) session.getAttribute("selectedPathsString");
 		downloadAsyncType = (String) session.getAttribute("downloadAsyncType");
 		fileName = (String) session.getAttribute("fileName");
 
@@ -234,6 +241,23 @@ public class HomeController extends AbstractDoeController {
 		model.addAttribute("downloadAsyncType", downloadAsyncType);
 		model.addAttribute("fileName", fileName);
 		return "download/downloadTab";
+	}
+
+	private void validateDownloadSelection(String selectedPaths) throws DoeWebException {
+		if (StringUtils.isEmpty(selectedPaths)) {
+			return;
+		}
+		for (String path : selectedPaths.split(",", -1)) {
+			if (!path.startsWith("/") || path.chars().anyMatch(c -> Character.isISOControl(c)
+					|| c == '<' || c == '>')) {
+				throw new DoeWebException("Invalid download selection", HttpServletResponse.SC_BAD_REQUEST);
+			}
+			for (String segment : path.substring(1).split("/", -1)) {
+				if (StringUtils.isBlank(segment) || ".".equals(segment) || "..".equals(segment)) {
+					throw new DoeWebException("Invalid download selection", HttpServletResponse.SC_BAD_REQUEST);
+				}
+			}
+		}
 	}
 
 	@GetMapping(value = "/metaDataPermissionsList")
