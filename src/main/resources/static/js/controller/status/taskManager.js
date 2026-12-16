@@ -343,7 +343,7 @@ function renderUserId(data, type, row) {
 function downloadFunction(path) {
 	var fileName = path.substring(path.lastIndexOf("/") + 1, path.length);
 
-	location.replace('/downloadTab?selectedPaths=' + path + '&&fileName=' + fileName
+	location.replace('/downloadTab?selectedPaths=' + encodeURIComponent(path) + '&&fileName=' + encodeURIComponent(fileName)
 			+ '&&downloadAsyncType=data_object&&returnToStatus=true');
 }
 
